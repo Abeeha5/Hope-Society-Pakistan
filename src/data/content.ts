@@ -2,7 +2,14 @@
  * Editable page content that isn't a blog post, event or book.
  * Add a `photo: '/images/...'` to any person, club or gallery item to replace
  * its placeholder.
+ *
+ * `gallery`, `featuredFilm`, `chairman`, `president` and `formerPresident`
+ * are read from src/data/gallery.json and src/data/leadership.json, which
+ * are editable through the CMS at /admin — edit those files directly (or
+ * through the CMS), not here.
  */
+import galleryData from './gallery.json';
+import leadershipData from './leadership.json';
 
 export const departments = [
   { n: '01', t: 'Creative Arts & Literature', s: 'Poets, writers, readers and artists across five clubs', anchor: 'arts' },
@@ -53,11 +60,11 @@ export const milestones: { y: string; icon: string; items: string[] }[] = [
   { y: '2026', icon: '/icons/road/rocket.svg', items: ['Manifesto revised', 'New website launches'] },
 ];
 
-export const chairman = { name: 'Husayn Paras Naqvi', role: 'Chairman, Hope Society Pakistan', bio: 'Founder of Hope Society Pakistan and author of its manifesto.', photo: '/images/chairman.png' as string | undefined };
+export const chairman = leadershipData.chairman as { name: string; role: string; bio: string; photo?: string };
 
-export const president = { name: 'Muhammad Ajmal', role: 'President, Federal Cabinet', term: '2025–2026', bio: 'Heads the Federal Cabinet and its annual national plan, and represents HOPE at the national and international level.', photo: '/images/president.jpeg' as string | undefined };
+export const president = leadershipData.president as { name: string; role: string; term: string; bio: string; photo?: string };
 
-export const formerPresident = { name: 'Mashhood Hasan', role: 'President, Federal Cabinet', term: '2024–2025', photo: '/images/president_old.jpeg' as string | undefined };
+export const formerPresident = leadershipData.formerPresident as { name: string; role: string; term: string; photo?: string };
 
 // TODO: fill in real names and photos, then bring back photo frames in team.astro
 export const cabinet: { n: string; r: string; b: string; photo?: string }[] = [
@@ -109,15 +116,10 @@ export const chapters: [string, string, number, number, number, boolean?][] = [
  * listed here — add an entry (with `photo`) as soon as a new one is ready,
  * rather than padding the wall with placeholder tiles.
  */
-export const gallery: { cat: 'Events' | 'Clubs' | 'Peace League'; cap: string; h: number; photo: string }[] = [
-  { cat: 'Events', cap: 'Hussain The Global Hope peace walk', h: 320, photo: '/images/peace-walk.jpg' },
-  { cat: 'Events', cap: 'At Minar-e-Pakistan', h: 400, photo: '/images/minar-e-pakistan.jpg' },
-  { cat: 'Peace League', cap: 'Pakistan Monument visit', h: 300, photo: '/images/monument-vests.jpg' },
-  { cat: 'Peace League', cap: 'Pakistan Monument at dusk', h: 300, photo: '/images/monument-backs.jpg' },
-];
+export const gallery = galleryData.photos as { cat: 'Events' | 'Clubs' | 'Peace League'; cap: string; h: number; photo: string }[];
 
 /** Featured film on the gallery page. Put a YouTube video ID to make it play. */
-export const featuredFilm = { title: 'Hope Day 2026', length: '3:42', youtubeId: '', poster: undefined as string | undefined };
+export const featuredFilm = galleryData.featuredFilm as { title: string; length: string; youtubeId: string; poster?: string };
 
 export const faq: Record<string, [string, string][]> = {
   Joining: [

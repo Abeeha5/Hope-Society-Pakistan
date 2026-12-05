@@ -1,0 +1,9 @@
+{
+  "photos": [
+    { "cat": "Events", "cap": "Hussain The Global Hope peace walk", "h": 320, "photo": "/images/peace-walk.jpg" },
+    { "cat": "Events", "cap": "At Minar-e-Pakistan", "h": 400, "photo": "/images/minar-e-pakistan.jpg" },
+    { "cat": "Peace League", "cap": "Pakistan Monument visit", "h": 300, "photo": "/images/monument-vests.jpg" },
+    { "cat": "Peace League", "cap": "Pakistan Monument at dusk", "h": 300, "photo": "/images/monument-backs.jpg" }
+  ],
+  "featuredFilm": { "title": "Hope Day 2026", "length": "3:42", "youtubeId": "", "poster": "" }
+}

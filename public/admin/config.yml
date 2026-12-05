@@ -1,0 +1,133 @@
+backend:
+  name: github
+  repo: Abeeha5/Hope-Society-Pakistan
+  branch: main
+  base_url: https://hope-society-cms-auth.hopesociety92.workers.dev
+  auth_endpoint: auth
+
+publish_mode: simple
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "events"
+    label: "Events"
+    label_singular: "Event"
+    folder: "src/content/events"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} — {{date}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+      - { label: "Time (optional)", name: "time", widget: "string", required: false, hint: "e.g. 10:00 to 18:00" }
+      - { label: "City", name: "city", widget: "string" }
+      - { label: "Venue (optional)", name: "venue", widget: "string", required: false }
+      - { label: "Tag", name: "tag", widget: "string", hint: "e.g. Festival, Workshop, Conference" }
+      - { label: "Short summary", name: "summary", widget: "text" }
+      - { label: "Intro sentence (optional)", name: "lede", widget: "text", required: false }
+      - { label: "Banner photo", name: "image", widget: "image", required: false, media_library: { config: { max_file_size: 10000000 } } }
+      - { label: "Registrations open?", name: "registration", widget: "boolean", default: false }
+      - label: "Guests & judges"
+        name: "guests"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Name", name: "name", widget: "string" }
+          - { label: "Role", name: "role", widget: "string" }
+          - { label: "Photo", name: "photo", widget: "image", required: false }
+      - label: "Agenda"
+        name: "agenda"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Time", name: "time", widget: "string" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Detail (optional)", name: "detail", widget: "string", required: false }
+      - label: "Photo gallery (for this event)"
+        name: "gallery"
+        widget: "list"
+        required: false
+        field: { label: "Photo", name: "image", widget: "image" }
+      - { label: "Full details", name: "body", widget: "markdown" }
+
+  - name: "blog"
+    label: "Blog & News"
+    label_singular: "Post"
+    folder: "src/content/blog"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} — {{date}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+      - { label: "Category", name: "category", widget: "select", options: ["Essay", "Poetry", "Event report", "Newsletter"] }
+      - { label: "Author", name: "author", widget: "string" }
+      - { label: "Author role (optional)", name: "authorRole", widget: "string", required: false }
+      - { label: "Excerpt (optional)", name: "excerpt", widget: "text", required: false }
+      - { label: "Cover photo", name: "cover", widget: "image", required: false }
+      - { label: "Featured on homepage?", name: "featured", widget: "boolean", default: false }
+      - { label: "Draft (hide from site)", name: "draft", widget: "boolean", default: false }
+      - { label: "Article", name: "body", widget: "markdown" }
+
+  - name: "gallery"
+    label: "Photo Gallery"
+    files:
+      - name: "wall"
+        label: "Gallery wall"
+        file: "src/data/gallery.json"
+        fields:
+          - label: "Photos"
+            name: "photos"
+            widget: "list"
+            summary: "{{cap}}"
+            fields:
+              - { label: "Category", name: "cat", widget: "select", options: ["Events", "Clubs", "Peace League"] }
+              - { label: "Caption", name: "cap", widget: "string" }
+              - { label: "Tile height (px)", name: "h", widget: "number", value_type: "int", default: 320 }
+              - { label: "Photo", name: "photo", widget: "image" }
+          - label: "Featured film"
+            name: "featuredFilm"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Length", name: "length", widget: "string", hint: "e.g. 3:42" }
+              - { label: "YouTube video ID (optional)", name: "youtubeId", widget: "string", required: false }
+              - { label: "Poster photo (optional)", name: "poster", widget: "image", required: false }
+
+  - name: "leadership"
+    label: "Leadership Photos"
+    files:
+      - name: "team"
+        label: "Chairman & President"
+        file: "src/data/leadership.json"
+        fields:
+          - label: "Chairman"
+            name: "chairman"
+            widget: "object"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Role", name: "role", widget: "string" }
+              - { label: "Bio", name: "bio", widget: "text" }
+              - { label: "Photo", name: "photo", widget: "image", required: false }
+          - label: "President"
+            name: "president"
+            widget: "object"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Role", name: "role", widget: "string" }
+              - { label: "Term", name: "term", widget: "string" }
+              - { label: "Bio", name: "bio", widget: "text" }
+              - { label: "Photo", name: "photo", widget: "image", required: false }
+          - label: "Former President"
+            name: "formerPresident"
+            widget: "object"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Role", name: "role", widget: "string" }
+              - { label: "Term", name: "term", widget: "string" }
+              - { label: "Photo", name: "photo", widget: "image", required: false }

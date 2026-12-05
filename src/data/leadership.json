@@ -1,0 +1,21 @@
+{
+  "chairman": {
+    "name": "Husayn Paras Naqvi",
+    "role": "Chairman, Hope Society Pakistan",
+    "bio": "Founder of Hope Society Pakistan and author of its manifesto.",
+    "photo": "/images/chairman.png"
+  },
+  "president": {
+    "name": "Muhammad Ajmal",
+    "role": "President, Federal Cabinet",
+    "term": "2025–2026",
+    "bio": "Heads the Federal Cabinet and its annual national plan, and represents HOPE at the national and international level.",
+    "photo": "/images/president.jpeg"
+  },
+  "formerPresident": {
+    "name": "Mashhood Hasan",
+    "role": "President, Federal Cabinet",
+    "term": "2024–2025",
+    "photo": "/images/president_old.jpeg"
+  }
+}

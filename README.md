@@ -3,6 +3,10 @@
 Static website built with [Astro](https://astro.build) from the Claude Design mockups.
 No database and no server: every page is pre-built to plain HTML, so hosting is free.
 
+Events, blog posts, the photo gallery and leadership photos can all be managed from a
+point-and-click admin page at **/admin** — see [Content Manager (CMS)](#content-manager-cms-for-non-technical-editors) below. Code changes below
+are only needed for things the admin page doesn't cover.
+
 ## Run it on your computer
 
 Needs Node.js 18.20+ (20 or 22 recommended).
@@ -19,7 +23,9 @@ npm run preview    # serves dist/ to check the build
 | What you want to change | File |
 |---|---|
 | Phone, email, socials, payment accounts, forms URL | `src/data/site.ts` |
-| Team, departments, clubs, testimonials, chapters, gallery, FAQ, milestones | `src/data/content.ts` |
+| Departments, clubs, chapters, FAQ, milestones | `src/data/content.ts` |
+| Photo gallery wall + featured film (or use **/admin**) | `src/data/gallery.json` |
+| Chairman/President/Former President photo + bio (or use **/admin**) | `src/data/leadership.json` |
 | Menu links | `src/data/nav.ts` |
 | Events (one file per event) | `src/content/events/*.md` |
 | Blog posts (one file per article) | `src/content/blog/*.md` |
@@ -70,6 +76,53 @@ Create `src/content/library/book-name.json`:
 Genres and languages in the filters are built automatically from the books. `cover` is optional: without it a styled cover is generated. `file` is either a file name (looked up under `libraryBaseUrl` in `src/data/site.ts`) or a full URL.
 
 Only add books that are in the public domain, published by HOPE, or shared with the rights holder's permission.
+
+## Content Manager (CMS) for non-technical editors
+
+Anyone who needs to add an event, upload/swap/remove photos, or write a blog post
+does **not** need to touch code, GitHub, or this README. They log in at:
+
+```
+https://hopesocietypakistan.com/admin
+```
+
+This opens [Decap CMS](https://decapcms.org), a point-and-click admin screen with:
+
+- **Events** — add/edit/delete events, mark registrations open, upload a banner
+  photo, add guests/agenda/an event photo gallery. Upcoming vs. past is still
+  worked out automatically from the date — editors never set a status by hand.
+- **Blog & News** — add/edit/delete posts.
+- **Photo Gallery** — add/remove tiles on `/gallery`, swap the featured film.
+- **Leadership Photos** — swap the Chairman/President/Former President photo and bio.
+
+Every save commits straight to this GitHub repo and Cloudflare Pages rebuilds the
+live site automatically within about a minute — same as any other push to `main`.
+Uploaded photos land in `public/images/uploads/`.
+
+### One-time setup (do this before giving anyone the /admin link)
+
+The admin page needs a small "sign in with GitHub" helper, since GitHub is where
+the content actually lives. This only needs to be set up once:
+
+1. **Create a GitHub OAuth App** — GitHub → Settings → Developer settings → OAuth
+   Apps → New OAuth App.
+   - Homepage URL: `https://hopesocietypakistan.com`
+   - Authorization callback URL: `https://hope-society-cms-auth.<your-subdomain>.workers.dev/callback`
+     (you'll get the exact subdomain after step 2 — come back and fix this up if needed)
+   - Save, then generate a **Client secret**. Keep the Client ID and secret handy.
+2. **Deploy the auth helper worker** (lives in `cms-auth/`, separate from the main site):
+   ```bash
+   cd cms-auth
+   npx wrangler secret put GITHUB_CLIENT_ID
+   npx wrangler secret put GITHUB_CLIENT_SECRET
+   npx wrangler deploy
+   ```
+   This prints the worker's URL, e.g. `https://hope-society-cms-auth.yourname.workers.dev`.
+3. **Point the admin page at it** — in `public/admin/config.yml`, set `base_url` to
+   that worker URL, commit, and push.
+4. **Give editors access to the repo** — GitHub → this repo → Settings →
+   Collaborators → Add people. They sign into `/admin` with that GitHub account;
+   they'll never need to open GitHub itself day-to-day.
 
 ## Forms (membership, contact, events, partnership, newsletter)
 
