@@ -5,6 +5,10 @@ backend:
   base_url: https://hope-society-cms-auth.hopesociety92.workers.dev
   auth_endpoint: auth
 
+logo_url: "/images/hope-logo.png"
+site_url: "https://www.hopesocietypakistan.org"
+display_url: "https://www.hopesocietypakistan.org"
+
 publish_mode: simple
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
