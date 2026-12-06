@@ -17,7 +17,7 @@ const cats = ['All', 'Essay', 'Poetry', 'Event report', 'Newsletter'];
   {featured && (
     <section class="wrap" style="padding-top:48px;padding-bottom:48px">
       <a href={`/blog/${featured.id}`} class="feat lift">
-        <div style="aspect-ratio:16/11;border-radius:28px;overflow:hidden"><Photo src={featured.data.cover} label="Featured article cover" /></div>
+        <div class="feat-img" style="aspect-ratio:16/11;border-radius:28px;overflow:hidden"><Photo src={featured.data.cover} label="Featured article cover" /></div>
         <div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill-tag">Featured · {featured.data.category}</span><span class="muted" style="font-size:13px">{readingTime(featured.body)} min read</span></div>
           <h2 style="margin:18px 0 0;font-size:clamp(30px,3.6vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.015em;text-wrap:balance">{featured.data.title}</h2>
@@ -88,8 +88,12 @@ const cats = ['All', 'Essay', 'Poetry', 'Event report', 'Newsletter'];
 <style>
   .feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,420px),1fr)); gap: 40px; align-items: center; text-decoration: none; color: var(--ink); }
   .feat:hover { color: var(--ink); }
+  .feat-img :global(img) { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .feat:hover .feat-img :global(img) { transform: scale(1.03); }
   .row { display: grid; grid-template-columns: 1fr 180px; gap: 28px; padding: 28px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); align-items: center; }
   .row:hover { color: var(--blue); }
+  .thumb :global(img) { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .row:hover .thumb :global(img) { transform: scale(1.03); }
   .thumb { height: 124px; border-radius: 16px; overflow: hidden; }
   @media (max-width: 560px) { .row { grid-template-columns: 1fr 96px; gap: 16px; } .thumb { height: 80px; } }
   .news { border-radius: 28px; padding: 28px; position: relative; overflow: hidden; }
