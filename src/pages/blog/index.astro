@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
 import { site } from '../../data/site';
 import { getPosts, fmtDate, readingTime } from '../../data/helpers';
 
@@ -61,7 +62,13 @@ const cats = ['All', 'Essay', 'Poetry', 'Event report', 'Newsletter'];
           <button type="submit" class="btn btn-navy" style="margin-top:10px;width:100%">Subscribe</button>
           <div class="form-error" data-error hidden></div>
         </form>
-        <div data-success hidden tabindex="-1"><div class="display navy" style="font-size:30px;line-height:.95">You're subscribed ✓</div><p class="muted" style="margin:8px 0 0;font-size:14px">The next issue lands in your inbox.</p></div>
+        <div data-success hidden tabindex="-1">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="width:28px;height:28px;flex:none;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--navy)"><Icon name="check" size={16} /></span>
+            <div class="display navy" style="font-size:28px;line-height:.95">You're subscribed.</div>
+          </div>
+          <p class="muted" style="margin:8px 0 0;font-size:14px">The next issue lands in your inbox.</p>
+        </div>
       </div>
     </aside>
   </section>

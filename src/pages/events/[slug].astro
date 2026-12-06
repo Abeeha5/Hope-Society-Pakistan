@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
 import { getCollection, render } from 'astro:content';
 import { site } from '../../data/site';
 import { fullDay, yearOnly, eventEnds } from '../../data/helpers';
@@ -97,7 +98,7 @@ const isPast = ends <= Date.now();
             <div class="form-error" data-error hidden></div>
           </form>
           <div data-success hidden tabindex="-1" style="display:flex;flex-direction:column;gap:18px">
-            <div style="width:56px;height:56px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:26px;color:var(--navy)">✓</div>
+            <div style="width:56px;height:56px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--navy)"><Icon name="check" size={26} /></div>
             <div class="display navy" style="font-size:34px;line-height:.95">You're in.</div>
             <p class="body" style="margin:0;font-size:15px;line-height:1.55">We've got your registration. The organising team will confirm by email before {fullDay(d.date).replace(/^\w+, /, '')}.</p>
           </div>

@@ -57,7 +57,7 @@ const share = encodeURIComponent(url);
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy!); b.textContent = 'Link copied ✓'; }
+    try { await navigator.clipboard.writeText(b.dataset.copy!); b.textContent = 'Link copied'; }
     catch { b.textContent = 'Copy failed'; }
     setTimeout(() => (b.textContent = 'Copy link'), 1800);
   }));
