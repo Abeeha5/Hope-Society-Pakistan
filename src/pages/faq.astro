@@ -15,8 +15,8 @@ const jsonLd = {
 
   <section class="wrap grid-auto" style="--min:320px;--gap:56px;align-items:start;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(64px,8vw,112px)">
     <div>
-      <div class="groups" role="tablist" aria-label="FAQ topics">
-        {groups.map((g, i) => <button type="button" role="tab" aria-pressed={i === 0 ? 'true' : 'false'} data-group={g}>{g}</button>)}
+      <div class="groups" role="group" aria-label="FAQ topics">
+        {groups.map((g, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-group={g}>{g}</button>)}
       </div>
       <div class="still">Still unsure? <a href="/contact" style="font-weight:700">Message us</a> and a coordinator will reply.</div>
     </div>

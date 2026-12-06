@@ -47,7 +47,7 @@ const isPast = ends <= Date.now();
           <div class="guests">
             {d.guests.map((g) => (
               <div>
-                <div style="aspect-ratio:1;border-radius:50%;overflow:hidden"><Photo src={g.photo} label="Portrait" /></div>
+                <div style="aspect-ratio:1;border-radius:50%;overflow:hidden"><Photo src={g.photo} alt={g.name} label="Portrait" /></div>
                 <div style="margin-top:12px;font-weight:700;font-size:15px">{g.name}</div>
                 <div class="muted" style="font-size:13px">{g.role}</div>
               </div>

@@ -10,7 +10,7 @@ import { cabinet, chairman, president, formerPresident } from '../data/content';
   <section class="wrap" style="padding-top:clamp(48px,6vw,80px)">
     <div class="leads">
       <div class="chair bg-navy">
-        <div class="chair-img arch"><Photo src={chairman.photo} label="Chairman" dark /></div>
+        <div class="chair-img arch"><Photo src={chairman.photo} alt={`${chairman.name}, Chairman`} label="Chairman" dark /></div>
         <div style="padding-bottom:8px">
           <div class="eyebrow gold" style="margin-bottom:0">Chairman</div>
           <div class="display d900" style="margin-top:8px;font-size:40px;line-height:.9">{chairman.name}</div>
@@ -18,7 +18,7 @@ import { cabinet, chairman, president, formerPresident } from '../data/content';
         </div>
       </div>
       <div class="chair bg-sand">
-        <div class="chair-img arch"><Photo src={president.photo} label="President" position="center 20%" /></div>
+        <div class="chair-img arch"><Photo src={president.photo} alt={`${president.name}, President`} label="President" position="center 20%" /></div>
         <div style="padding-bottom:8px">
           <div class="eyebrow" style="margin-bottom:0">President · {president.term}</div>
           <div class="display navy d900" style="margin-top:8px;font-size:40px;line-height:.9">{president.name}</div>
@@ -48,7 +48,7 @@ import { cabinet, chairman, president, formerPresident } from '../data/content';
       <h2 class="display" style="font-size:clamp(28px,3.4vw,36px)">Past Presidents</h2>
     </div>
     <div class="former">
-      <div class="former-img"><Photo src={formerPresident.photo} label="Former President" position="center 20%" /></div>
+      <div class="former-img"><Photo src={formerPresident.photo} alt={`${formerPresident.name}, former President`} label="Former President" position="center 20%" /></div>
       <div>
         <div class="eyebrow" style="margin-bottom:0">President · {formerPresident.term}</div>
         <div class="display navy" style="margin-top:8px;font-size:22px">{formerPresident.name}</div>

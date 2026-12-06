@@ -26,8 +26,8 @@ const fmt = (n: number) => 'PKR ' + n.toLocaleString('en-US');
     </div>
 
     <div class="panel bg-navy" id="partner" style="scroll-margin-top:100px">
-      <div class="seg dark" role="tablist" aria-label="Ways to support">
-        {['Donate', 'Sponsor', 'Partner'].map((t, i) => <button type="button" role="tab" aria-pressed={i === 0 ? 'true' : 'false'} data-tab={t}>{t}</button>)}
+      <div class="seg dark" role="group" aria-label="Ways to support">
+        {['Donate', 'Sponsor', 'Partner'].map((t, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-tab={t}>{t}</button>)}
       </div>
 
       <div data-panel="Donate">

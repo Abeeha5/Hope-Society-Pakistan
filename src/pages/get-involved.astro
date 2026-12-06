@@ -52,7 +52,7 @@ const interests = ['Writing & Reading', 'Poetry', 'Art', 'Music', 'Dramatics', '
         </div>
         <div style="margin-top:22px;font-size:14px;font-weight:700" id="int-label">I'm interested in</div>
         <div class="chips" style="margin-top:10px" data-select="multi" data-chips="interests" role="group" aria-labelledby="int-label">
-          {interests.map((t) => <button aria-pressed={t === 'Poetry' ? 'true' : 'false'} class="chip">{t}</button>)}
+          {interests.map((t) => <button aria-pressed="false" class="chip">{t}</button>)}
         </div>
         <label class="field" style="margin-top:22px">Anything you'd like us to know?<textarea class="input" name="message" rows="3" placeholder="Optional"></textarea></label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
