@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T00:00:00Z",
+  "title": "Design System: Hope Society Pakistan",
+  "extensions": {
+    "colorMeta": {
+      "federal-navy": { "role": "primary", "displayName": "Federal Navy", "canonical": "#0B2457", "tonalRamp": ["#060F28", "#0B2457", "#132F6C", "#1D4D9F", "#3E6CC0", "#7EA0DE", "#C3D6F0", "#EEF1F8"] },
+      "monument-blue": { "role": "primary", "displayName": "Monument Blue", "canonical": "#1D4D9F", "tonalRamp": ["#0B2457", "#133A7D", "#1D4D9F", "#3568BE", "#6690D4", "#9DB9E6", "#CBDAF2", "#EEF1F8"] },
+      "monument-gold": { "role": "secondary", "displayName": "Monument Gold", "canonical": "#F6C232", "tonalRamp": ["#5C4206", "#8C640C", "#C1890F", "#F6C232", "#FFD24D", "#FFDF7A", "#FFEEB8", "#FFF8E3"] },
+      "monument-gold-hi": { "role": "secondary", "displayName": "Monument Gold, High", "canonical": "#FFD24D", "tonalRamp": ["#705109", "#A3760E", "#D9A416", "#FFD24D", "#FFDC73", "#FFE89C", "#FFF2C7", "#FFFAEA"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#121933", "tonalRamp": ["#05070F", "#121933", "#1F2850", "#3E4560", "#5A6178", "#8A90A2", "#C7CAD3", "#F4F3EE"] },
+      "text": { "role": "neutral", "displayName": "Text", "canonical": "#3E4560", "tonalRamp": ["#121933", "#272E48", "#3E4560", "#5A6178", "#8A90A2", "#B3B7C4", "#DEE0E6", "#F4F3EE"] },
+      "muted": { "role": "neutral", "displayName": "Muted", "canonical": "#5A6178", "tonalRamp": ["#262B38", "#3C4252", "#5A6178", "#767C8D", "#8A90A2", "#ACB0BC", "#D5D7DE", "#F4F3EE"] },
+      "faint": { "role": "neutral", "displayName": "Faint", "canonical": "#8A90A2", "tonalRamp": ["#3C4150", "#565B6B", "#747A8A", "#8A90A2", "#A5AABA", "#C3C7D2", "#E2E4EA", "#F8F8FA"] },
+      "sand": { "role": "neutral", "displayName": "Sand", "canonical": "#F4F3EE", "tonalRamp": ["#55503E", "#8C8468", "#C2B994", "#E9E7E0", "#F4F3EE", "#F9F8F5", "#FCFBFA", "#FFFFFF"] },
+      "sand-deep": { "role": "neutral", "displayName": "Sand, Deep", "canonical": "#E9E7E0", "tonalRamp": ["#4E4A3B", "#847C64", "#B9B193", "#E9E7E0", "#EFEDE8", "#F5F4F0", "#FAF9F7", "#FFFFFF"] },
+      "mist": { "role": "neutral", "displayName": "Mist", "canonical": "#EEF1F8", "tonalRamp": ["#1D2A47", "#3A4B75", "#6C85B4", "#A9BBDD", "#EEF1F8", "#F3F5FA", "#F9FAFC", "#FFFFFF"] },
+      "line": { "role": "neutral", "displayName": "Line", "canonical": "rgba(18,25,51,.12)" },
+      "line-strong": { "role": "neutral", "displayName": "Line, Strong", "canonical": "rgba(18,25,51,.14)" },
+      "error": { "role": "error", "displayName": "Error", "canonical": "#C2361C", "tonalRamp": ["#4D1409", "#7D200E", "#AC2B13", "#C2361C", "#DD5A3C", "#EB8E78", "#F6C3B5", "#FDF3F1"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display / H1", "purpose": "Hero headlines and section H2s only, always uppercase. Scales from 56px to 140px via clamp()." },
+      "body": { "displayName": "Body", "purpose": "Paragraph copy, 17px, color var(--text)." },
+      "eyebrow": { "displayName": "Eyebrow / Label", "purpose": "Section labels, breadcrumb-style tags; Monument Blue on light surfaces, Monument Gold on dark surfaces." }
+    },
+    "shadows": [
+      { "name": "dropdown-menu", "value": "0 24px 60px rgba(11,36,87,.18)", "purpose": "Nav megamenus and other floating panels." },
+      { "name": "roadmap-card", "value": "0 14px 34px rgba(11,36,87,.08)", "purpose": "Milestone timeline cards at rest." },
+      { "name": "roadmap-card-hover", "value": "0 22px 44px rgba(11,36,87,.18)", "purpose": "Milestone timeline cards on hover." }
+    ],
+    "motion": [
+      { "name": "reveal-scroll", "value": "opacity .6s ease, transform .6s ease (translateY(18px) -> none)", "purpose": "Section/content fade-and-rise on scroll into view, skipped under prefers-reduced-motion." },
+      { "name": "card-lift", "value": "transform .25s (translateY(-5px) on hover)", "purpose": "Card hover lift." },
+      { "name": "roadmap-draw", "value": "stroke-dashoffset 1.8s ease", "purpose": "Milestone roadmap line drawing in on scroll." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "640px" },
+      { "name": "tablet", "value": "900px" },
+      { "name": "nav-collapse", "value": "1060px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Gold)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Highest-emphasis call to action, e.g. 'Join & support'.",
+      "html": "<button class=\"ds-btn ds-btn-gold\">Join &amp; support</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 26px; border-radius: 999px; white-space: nowrap; font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .2s, color .2s, border-color .2s, transform .2s; min-height: 48px; font-family: 'Hanken Grotesk', system-ui, sans-serif; } .ds-btn-gold { background: #F6C232; color: #0B2457; } .ds-btn-gold:hover { background: #FFD24D; } .ds-btn-gold:focus-visible { outline: 3px solid #F6C232; outline-offset: 2px; }"
+    },
+    {
+      "name": "Navy Button",
+      "kind": "button",
+      "refersTo": "button-navy",
+      "description": "Secondary-strong action, e.g. 'Join the next drive'.",
+      "html": "<button class=\"ds-btn ds-btn-navy\">Join the next drive</button>",
+      "css": ".ds-btn-navy { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 26px; border-radius: 999px; font-weight: 700; font-size: 16px; min-height: 48px; border: 1.5px solid transparent; background: #0B2457; color: #fff; cursor: pointer; transition: background .2s; } .ds-btn-navy:hover { background: #1D4D9F; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Tertiary action on light backgrounds.",
+      "html": "<button class=\"ds-btn-outline\">Volunteer with us</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; padding: 15px 26px; border-radius: 999px; font-weight: 700; font-size: 16px; min-height: 48px; border: 1.5px solid #0B2457; color: #0B2457; background: transparent; cursor: pointer; transition: background .2s, color .2s; } .ds-btn-outline:hover { background: #0B2457; color: #fff; }"
+    },
+    {
+      "name": "Chip / Filter",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Toggleable filter pill, e.g. gallery category filters.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">Events</button>",
+      "css": ".ds-chip { padding: 10px 18px; border-radius: 999px; border: 1.5px solid rgba(18,25,51,.14); font: 600 14px 'Hanken Grotesk', system-ui, sans-serif; background: #fff; color: #0B2457; cursor: pointer; transition: background .15s, color .15s, box-shadow .15s; } .ds-chip:hover { box-shadow: inset 0 0 0 1.5px #0B2457; } .ds-chip[aria-pressed='true'] { background: #0B2457; color: #fff; border-color: #0B2457; }"
+    },
+    {
+      "name": "Content Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Generic white content card used for programs, milestones, and feature lists.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-eyebrow\">Section</div><div class=\"ds-card-title\">Peace Conference</div><p class=\"ds-card-body\">Students, scholars and civil society on building cohesion across divides.</p></div>",
+      "css": ".ds-card { background: #fff; border-radius: 24px; padding: 28px; border: 1px solid rgba(18,25,51,.12); transition: transform .25s, box-shadow .25s; } .ds-card:hover { transform: translateY(-5px); box-shadow: 0 14px 34px rgba(11,36,87,.08); } .ds-card-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #1D4D9F; margin-bottom: 10px; } .ds-card-title { font-family: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase; color: #0B2457; line-height: 1.05; } .ds-card-body { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #5A6178; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Standard form field, e.g. membership/contact forms.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-name\">Full name</label><input id=\"ds-name\" class=\"ds-input\" type=\"text\" placeholder=\"Your name\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; font: 700 14px 'Hanken Grotesk', system-ui, sans-serif; } .ds-label { color: #121933; } .ds-input { height: 54px; border-radius: 14px; border: 1.5px solid rgba(18,25,51,.14); background: #fff; padding: 0 16px; font: 500 16px 'Hanken Grotesk', system-ui, sans-serif; color: #121933; outline-color: #1D4D9F; } .ds-input::placeholder { color: #8A90A2; } .ds-input:focus-visible { outline: 3px solid #F6C232; outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Sticky translucent header bar with hover/focus dropdown megamenu.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-top ds-nav-active\" href=\"#\">About</a><a class=\"ds-nav-top\" href=\"#\">Programs</a><a class=\"ds-nav-top\" href=\"#\">Chapters</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 2px; background: rgba(255,255,255,.88); padding: 12px 16px; border-bottom: 1px solid rgba(18,25,51,.08); } .ds-nav-top { padding: 9px 14px; border-radius: 999px; font: 600 15px 'Hanken Grotesk', system-ui, sans-serif; text-decoration: none; color: #121933; } .ds-nav-top:hover { background: #EEF1F8; color: #1D4D9F; } .ds-nav-active { background: #0B2457; color: #fff; }"
+    },
+    {
+      "name": "Arch Photo Frame",
+      "kind": "custom",
+      "refersTo": "arch",
+      "description": "Signature monumental photo crop — pill top merging into a rounded-rectangle bottom — used for hero/feature photography.",
+      "html": "<div class=\"ds-arch\"><img src=\"\" alt=\"\" /></div>",
+      "css": ".ds-arch { width: 100%; aspect-ratio: 5/6; border-radius: 999px 999px 24px 24px; overflow: hidden; background: #1D4D9F; } .ds-arch img { width: 100%; height: 100%; object-fit: cover; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The National Monument",
+    "overview": "This is a civic, monumental identity for a youth-led federation that wants to be taken as seriously as the institutions it hopes to stand beside. Federal Navy is the architecture — the deep, authoritative backdrop of the header, footer, and hero sections, the color of a government seal rather than a corporate brand. Monument Gold is the ceremony laid over it: CTAs, accents, pull-quote underlines, and the repeating conic-gradient \"rays\" bursts that read as sunburst/medal insignia rather than decoration for its own sake. The pairing of a huge, condensed, uppercase display face against a calm humanist body face does the same job in type that navy-and-gold does in color: one register for declaration, one for explanation.\n\nThe mood is confident, civic, and youthful at once — formal enough to read as legitimate to donors, partner institutions, and the press, but animated by oversized condensed headlines, warm gold accents, and scroll-reveal motion that keep it from tipping into bureaucratic stiffness. The system explicitly avoids the generic NGO/corporate-template look: no blue-gradient hero banners, no interchangeable stock-photo collages, no flag-color kitsch. Every monumental gesture (arches, rays, the roadmap/milestone timeline) is built from the system's own two-color vocabulary, not borrowed off-the-shelf imagery.",
+    "keyCharacteristics": [
+      "Navy-and-gold civic palette with almost no third color",
+      "Oversized, condensed, uppercase display type set against a quiet, readable body face",
+      "Flat color blocking at rest; shadows and lift appear only as a response to interaction",
+      "Arch-shaped (pill-top, rounded-bottom) photo frames and conic-gradient \"rays\" as the system's signature monumental motifs",
+      "Fully pill-shaped buttons and large soft-rounded cards — rounded and assured, never sharp-cornered or corporate"
+    ],
+    "rules": [
+      { "name": "The Two-Color Rule", "body": "Every screen is built from Federal Navy and Monument Gold plus neutral sand/white/ink. No third brand hue is introduced; when a section needs variety, vary value and tint of navy/gold, or lean on photography, not a new color.", "section": "colors" },
+      { "name": "The Gold Is Rare Rule", "body": "Gold marks the single most important action or accent on a given view (one primary CTA, one eyebrow, one underline) — it is never used as a large background fill outside the footer's membership CTA block, where its rarity elsewhere is what makes that one moment land.", "section": "colors" },
+      { "name": "The Inscription Rule", "body": "Display type is always uppercase and always set at a size that reads as a headline carved into a surface, not as enlarged body copy — never use the display face below section-heading scale.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Surfaces are flat at rest. Shadow, blur, and lift appear only as a direct response to scroll position (sticky header) or user interaction (hover, open state) — never as ambient styling on a static block.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every screen built from Federal Navy + Monument Gold + the sand/white/ink neutrals; introduce variety through tint, photography, or layout, not a new hue.",
+      "Do use the arch shape (999px 999px 24px 24px) specifically for feature/hero photography, and reserve plain rounded rectangles for everything else.",
+      "Do let gold mark exactly one high-emphasis element per view (one primary CTA, one eyebrow, one underline accent).",
+      "Do keep shadows and lift as a response to state (hover, sticky scroll, open menu) — flat at rest everywhere else.",
+      "Do use the condensed uppercase display face only at headline/heading scale; body copy always stays in Hanken Grotesk."
+    ],
+    "donts": [
+      "Don't introduce a generic corporate blue-gradient hero treatment, stock-photo collage, or flag-color kitsch — the system's civic identity comes from its own navy/gold/type vocabulary, not borrowed NGO-template imagery.",
+      "Don't use sharp or square corners anywhere in buttons, cards, chips, or inputs; the \"rounded and assured\" character is load-bearing, not incidental.",
+      "Don't place more than one \"rays\" conic-gradient burst in a single section, and never center it — it is a corner/edge ceremonial accent, not a repeating background texture.",
+      "Don't use Monument Gold as a large background fill outside the footer membership CTA block; everywhere else it is text, an accent, or a button fill."
+    ]
+  }
+}
