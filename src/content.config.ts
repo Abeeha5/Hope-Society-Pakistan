@@ -10,6 +10,7 @@ const events = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    dateUnknown: z.boolean().default(false), // true: only the year is known, hide the exact day
     time: z.string().optional(), // e.g. "10:00 to 18:00"
     city: z.string(),
     venue: z.string().optional(),

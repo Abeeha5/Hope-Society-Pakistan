@@ -5,6 +5,7 @@ export const fmtMonth = (d: Date) => d.toLocaleDateString('en-GB', { month: 'sho
 export const dayNum = (d: Date) => d.toLocaleDateString('en-GB', { day: '2-digit', timeZone: 'Asia/Karachi' });
 export const monShort = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'Asia/Karachi' });
 export const fullDay = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Karachi' });
+export const yearOnly = (d: Date) => d.toLocaleDateString('en-GB', { year: 'numeric', timeZone: 'Asia/Karachi' });
 
 export async function getPosts() {
   return (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import { getCollection, render } from 'astro:content';
 import { site } from '../../data/site';
-import { fullDay, eventEnds } from '../../data/helpers';
+import { fullDay, yearOnly, eventEnds } from '../../data/helpers';
 
 export async function getStaticPaths() {
   const events = await getCollection('events');
@@ -25,8 +25,8 @@ const isPast = ends <= Date.now();
         <span class="pill-tag" data-status data-ends={ends} data-reg={d.registration ? '1' : ''}>{d.tag}{!isPast && d.registration ? ' · Registrations open' : isPast ? ' · Past event' : ''}</span>
         <h1 class="h1" style="margin-top:18px;font-size:clamp(56px,10vw,150px);line-height:.82;max-width:900px">{d.title}</h1>
         <div class="facts">
-          <div><div class="k">Date</div><div class="v">{fullDay(d.date)}{d.time && ` · ${d.time}`}</div></div>
-          <div><div class="k">Venue</div><div class="v">{d.venue ?? d.city}</div></div>
+          <div><div class="k">Date</div><div class="v">{d.dateUnknown ? yearOnly(d.date) : fullDay(d.date)}{!d.dateUnknown && d.time && ` · ${d.time}`}</div></div>
+          {(d.venue || d.city) && <div><div class="k">Venue</div><div class="v">{d.venue ?? d.city}</div></div>}
         </div>
       </div>
     </div>
