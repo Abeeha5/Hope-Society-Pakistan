@@ -78,6 +78,7 @@ html { scrollbar-color: var(--navy) var(--sand); }
   border: 1.5px solid transparent; transition: background .2s, color .2s, border-color .2s, transform .2s;
   min-height: 48px;
 }
+.btn:active { transform: scale(.97); }
 .btn-gold { background: var(--gold); color: var(--navy); }
 .btn-gold:hover { background: var(--gold-hi); color: var(--navy); }
 .btn-navy { background: var(--navy); color: #fff; }
@@ -149,4 +150,5 @@ textarea.input { height: auto; padding: 14px 16px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .lift:hover { transform: none; }
+  .btn:active { transform: none; }
 }

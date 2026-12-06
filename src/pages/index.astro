@@ -52,9 +52,9 @@ const badgeEvent = upcoming.find((e) => e.data.registration) ?? upcoming[0];
   <section class="wrap" style="padding-top:clamp(72px,9vw,128px);padding-bottom:clamp(72px,9vw,128px)">
     <div class="grid-auto" style="--min:420px;--gap:56px">
       <div>
-        <div class="eyebrow">Article 02 · Who we are</div>
-        <h2 class="display h2">An ideal society starts with an ideal individual.</h2>
-        <p class="body" style="margin:24px 0 0;font-size:18px;max-width:520px">HOPE is a socio-cultural platform where young minds grow regardless of nationality or religion. Our whole philosophy rests on three pillars.</p>
+        <h2 class="display h2">Who we are</h2>
+        <p class="lede navy" style="margin:18px 0 0;font-weight:500;max-width:480px">An ideal society starts with an ideal individual.</p>
+        <p class="body" style="margin:16px 0 0;font-size:18px;max-width:520px">HOPE is a socio-cultural platform where young minds grow regardless of nationality or religion. Our whole philosophy rests on three pillars.</p>
         <a href="/about" class="link-underline" style="margin-top:28px">Read our story</a>
       </div>
       <div style="display:grid;gap:16px">
@@ -78,13 +78,13 @@ const badgeEvent = upcoming.find((e) => e.data.registration) ?? upcoming[0];
   <section class="bg-sand">
     <div class="wrap sec">
       <div class="sec-head">
-        <div><div class="eyebrow" style="margin-bottom:14px">Flagship programs</div><h2 class="display h2">Where it happens</h2></div>
+        <h2 class="display h2">Flagship programs</h2>
         <a href="/events" class="btn btn-outline btn-sm">All programs</a>
       </div>
       <div class="prog">
         {flagship && (
           <a href={`/events/${flagship.id}`} class="prog-feature lift">
-            <div style="position:absolute;inset:0"><Photo src={flagship.data.image} alt="" label="Event photo" dark /></div>
+            <div class="prog-feature-img"><Photo src={flagship.data.image} alt="" label="Event photo" dark /></div>
             <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,36,87,0) 35%,rgba(11,36,87,.92) 100%)"></div>
             <div class="rel" style="margin-top:auto;padding:clamp(24px,3vw,36px)">
               <span class="pill-tag">Upcoming · {dayNum(flagship.data.date)} {monShort(flagship.data.date)}</span>
@@ -96,7 +96,7 @@ const badgeEvent = upcoming.find((e) => e.data.registration) ?? upcoming[0];
         <div class="prog-grid">
           {homePrograms.map((p) => (
             <a href={p.href} class="prog-card lift">
-              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted)"><span>{p.n}</span><span>{p.when}</span></div>
+              <div class="muted" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">{p.when}</div>
               <h3 class="display navy" style="margin:auto 0 0;font-size:clamp(30px,3vw,38px)">{p.t}</h3>
               <p class="body" style="margin:0;font-size:15px;line-height:1.55">{p.d}</p>
             </a>
@@ -110,9 +110,9 @@ const badgeEvent = upcoming.find((e) => e.data.registration) ?? upcoming[0];
   <section class="wrap sec">
     <div class="grid-auto" style="--min:360px;--gap:56px;align-items:start">
       <div>
-        <div class="eyebrow" style="margin-bottom:14px">Departments &amp; clubs</div>
-        <h2 class="display h2">Find your corner of HOPE.</h2>
-        <p class="body" style="margin:20px 0 0;max-width:400px">Poets, filmmakers, organisers, athletes. Every member joins a club and learns by doing.</p>
+        <h2 class="display h2">Departments &amp; clubs</h2>
+        <p class="lede navy" style="margin:18px 0 0;font-weight:500;max-width:400px">Find your corner of HOPE.</p>
+        <p class="body" style="margin:14px 0 0;max-width:400px">Poets, filmmakers, organisers, athletes. Every member joins a club and learns by doing.</p>
       </div>
       <div class="span2 min0" style="border-top:1px solid var(--line-2)">
         {departments.map((d) => (
@@ -128,13 +128,13 @@ const badgeEvent = upcoming.find((e) => e.data.registration) ?? upcoming[0];
   <!-- JOURNAL -->
   <section class="wrap" style="padding-bottom:var(--sec)">
     <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px">
-      <div><div class="eyebrow" style="margin-bottom:14px">From the journal</div><h2 class="display h2">Writing from inside HOPE.</h2></div>
+      <h2 class="display h2">From the journal</h2>
       <a href="/blog" class="btn btn-outline btn-sm">All articles</a>
     </div>
     <div class="journal">
       {posts.map((p) => (
         <a href={`/blog/${p.id}`} class="jcard lift">
-          <div style="height:190px;border-radius:16px;overflow:hidden"><Photo src={p.data.cover} label="Article cover" /></div>
+          <div class="jcard-img"><Photo src={p.data.cover} label="Article cover" /></div>
           <div style="display:flex;gap:10px;font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.08em"><span>{p.data.category}</span><span class="muted">{fmtMonth(p.data.date)}</span></div>
           <h3 style="margin:0;font-size:19px;line-height:1.3;font-weight:700;text-wrap:pretty">{p.data.title}</h3>
         </a>
@@ -202,8 +202,12 @@ const badgeEvent = upcoming.find((e) => e.data.registration) ?? upcoming[0];
   .prog { display: flex; flex-wrap: wrap; gap: 20px; }
   .prog-feature { flex: 1 1 520px; min-width: 0; position: relative; border-radius: 28px; overflow: hidden; min-height: 520px; background: var(--navy); text-decoration: none; color: #fff; display: flex; }
   .prog-feature:hover { color: #fff; }
+  .prog-feature-img { position: absolute; inset: 0; overflow: hidden; }
+  .prog-feature-img :global(img) { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .prog-feature:hover .prog-feature-img :global(img) { transform: scale(1.03); }
   .prog-grid { flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
-  .prog-card { border-radius: 24px; background: #fff; padding: clamp(20px,2.4vw,28px); text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 14px; min-height: 250px; }
+  .prog-card { border-radius: 24px; background: #fff; padding: clamp(20px,2.4vw,28px); text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 14px; min-height: 250px; transition: box-shadow .25s; }
+  .prog-card:hover { box-shadow: 0 14px 34px rgba(11,36,87,.08); }
   @media (max-width: 640px) { .prog-feature { min-height: 440px; } .prog-grid { grid-template-columns: 1fr; } .prog-card { min-height: 200px; } }
 
   .dept-row { display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: center; padding: 26px 8px; border-bottom: 1px solid var(--line-2); text-decoration: none; color: var(--ink); transition: padding .2s, background .2s; }
@@ -212,4 +216,7 @@ const badgeEvent = upcoming.find((e) => e.data.registration) ?? upcoming[0];
   .journal { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,260px),1fr)); gap: 18px; }
   .jcard { display: flex; flex-direction: column; gap: 14px; padding: 14px; border-radius: 24px; background: var(--sand); text-decoration: none; color: var(--ink); }
   .jcard:hover { background: var(--mist); color: var(--ink); }
+  .jcard-img { height: 190px; border-radius: 16px; overflow: hidden; }
+  .jcard-img :global(img) { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .jcard:hover .jcard-img :global(img) { transform: scale(1.03); }
 </style>

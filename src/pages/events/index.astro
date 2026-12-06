@@ -18,10 +18,10 @@ const sigLink = (name: string) => {
   <PageHero crumb="Events" title="Show up." accent="Speak up." lede="Festivals, conferences, circles and workshops, planned and run by students in every chapter." image="/images/peace-walk.jpg" imageLabel="Event photo" />
 
   <section id="signature" class="wrap" style="padding-top:clamp(56px,7vw,96px);scroll-margin-top:100px">
-    <div class="eyebrow" style="margin-bottom:22px">Signature programs</div>
+    <h2 class="display" style="font-size:clamp(28px,3vw,40px);margin-bottom:22px">Signature programs</h2>
     <div style="display:flex;flex-wrap:wrap;gap:10px">
-      {signaturePrograms.map((t, i) => (
-        <a href={sigLink(t)} class="sig"><span class="sig-n">{i + 1}</span>{t}</a>
+      {signaturePrograms.map((t) => (
+        <a href={sigLink(t)} class="sig">{t}</a>
       ))}
     </div>
   </section>
@@ -87,13 +87,15 @@ const sigLink = (name: string) => {
 
 <style>
   .anchor { position: relative; top: -100px; display: block; }
-  .sig { display: flex; align-items: center; gap: 12px; padding: 12px 20px 12px 12px; border-radius: 999px; border: 1.5px solid var(--line-2); text-decoration: none; color: var(--navy); font-weight: 700; font-size: 16px; transition: background .2s, color .2s, border-color .2s; }
+  .sig { display: flex; align-items: center; padding: 13px 22px; border-radius: 999px; border: 1.5px solid var(--line-2); text-decoration: none; color: var(--navy); font-weight: 700; font-size: 16px; transition: background .2s, color .2s, border-color .2s, transform .15s; }
   .sig:hover { border-color: var(--navy); background: var(--navy); color: #fff; }
-  .sig-n { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: var(--navy); display: grid; place-items: center; font-family: var(--display); font-weight: 900; font-size: 15px; flex: none; }
+  .sig:active { transform: scale(.97); }
   .ev-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
   .ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%,340px),1fr)); gap: 28px 22px; }
   .ev { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
   .ev:hover { color: var(--ink); }
   .ev-img { position: relative; height: 240px; border-radius: 24px; overflow: hidden; }
+  .ev-img :global(img) { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .ev:hover .ev-img :global(img) { transform: scale(1.03); }
   .ev-date { position: absolute; top: 14px; left: 14px; width: 64px; padding: 8px 0; border-radius: 14px; background: #fff; text-align: center; color: var(--navy); box-shadow: 0 6px 18px rgba(11,36,87,.15); }
 </style>
