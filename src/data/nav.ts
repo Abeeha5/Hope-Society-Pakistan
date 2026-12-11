@@ -6,8 +6,7 @@ export const navGroups: NavGroup[] = [
     label: 'About', href: '/about',
     items: [
       { label: 'About us', href: '/about', sub: 'Our story, philosophy and milestones' },
-      { label: 'Leadership', href: '/team', sub: 'Federal cabinet' },
-      { label: 'Board & alumni', href: '/advisors', sub: 'Board of Advisors and the Alumni Forum' },
+      { label: 'Leadership', href: '/team', sub: 'Chairman, President and past presidents' },
       { label: 'Our impact', href: '/impact', sub: 'Five years in numbers' },
       { label: 'FAQ', href: '/faq', sub: 'Joining, volunteering, embassies' },
     ],
@@ -38,8 +37,7 @@ export const navGroups: NavGroup[] = [
 ];
 
 export const ctaItems: NavItem[] = [
-  { label: 'Become a member', href: '/get-involved#join', sub: 'Join the next membership drive' },
-  { label: 'Volunteer', href: '/get-involved#path', sub: 'Start as a Change Maker' },
+  { label: 'Become a member', href: '/get-involved#join', sub: 'Membership is how you start volunteering' },
   { label: 'Donate', href: '/donate', sub: 'Fund events and workshops' },
   { label: 'Partner with us', href: '/donate#partner', sub: 'Sponsor or co-host a program' },
 ];

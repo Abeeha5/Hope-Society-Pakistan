@@ -12,10 +12,11 @@
     "bio": "Heads the Federal Cabinet and its annual national plan, and represents HOPE at the national and international level.",
     "photo": "/images/president.jpeg"
   },
-  "formerPresident": {
-    "name": "Mashhood Hasan",
-    "role": "President, Federal Cabinet",
-    "term": "2024–2025",
-    "photo": "/images/president_old.jpeg"
-  }
+  "pastPresidents": [
+    {
+      "name": "Mashhood Hasan",
+      "term": "2024–2025",
+      "photo": "/images/president_old.jpeg"
+    }
+  ]
 }

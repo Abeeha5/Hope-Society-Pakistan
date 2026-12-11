@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
 import { hope, milestones, chairman, flagshipProjects } from '../data/content';
 
 const n = milestones.length;
@@ -13,10 +14,26 @@ const roadmap = milestones.map((m, i) => ({
   x: Math.round(((i + 0.5) / n) * trackW),
   posY: i % 2 === 0 ? 110 : 310,
 }));
-const linePoints = roadmap.map((p) => `${p.x},${p.posY}`).join(' ');
+// A smooth curve through each point (Catmull-Rom → cubic Bézier), so the
+// timeline reads as one continuous progress line rather than a zig-zag road.
+const smoothPath = (pts: { x: number; posY: number }[]) => {
+  if (pts.length < 2) return '';
+  let d = `M ${pts[0].x} ${pts[0].posY}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] ?? pts[i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2] ?? p2;
+    const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.posY + (p2.posY - p0.posY) / 6;
+    const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.posY - (p3.posY - p1.posY) / 6;
+    d += ` C ${c1x} ${c1y}, ${c2x} ${c2y}, ${p2.x} ${p2.posY}`;
+  }
+  return d;
+};
+const roadPath = smoothPath(roadmap);
 let roadLength = 0;
 for (let i = 1; i < roadmap.length; i++) {
-  roadLength += Math.hypot(roadmap[i].x - roadmap[i - 1].x, roadmap[i].posY - roadmap[i - 1].posY);
+  roadLength += Math.hypot(roadmap[i].x - roadmap[i - 1].x, roadmap[i].posY - roadmap[i - 1].posY) * 1.12;
 }
 roadLength = Math.round(roadLength) + 20;
 ---
@@ -59,14 +76,13 @@ roadLength = Math.round(roadLength) + 20;
     <div class="wrap hope-grid">
       {hope.map((h) => (
         <div class="hope-cell">
-          <div class="hope-icon"><img src={h.icon} alt="" width="32" height="32" loading="lazy" /></div>
+          <div class="hope-icon"><Icon name={h.icon} size={28} /></div>
           <div class="display d900 blue" style="font-size:clamp(120px,13vw,200px);line-height:.75" aria-hidden="true">{h.l}</div>
           <div class="display" style="font-size:30px;margin-top:16px">{h.w}</div>
           <p class="body" style="margin:0;font-size:15px;line-height:1.6">{h.d}</p>
         </div>
       ))}
     </div>
-    <p class="muted" style="margin:0;padding:16px var(--gutter) 24px;font-size:12px;text-align:right">Flag icon by flagicons.lipis.dev (MIT). Emoji graphics by Twitter Twemoji (CC-BY 4.0).</p>
   </section>
 
   <section class="bg-sand">
@@ -78,7 +94,8 @@ roadLength = Math.round(roadLength) + 20;
       <div class="grid-auto reveal" style="--min:280px;--gap:2px;border-radius:28px;overflow:hidden">
         {flagshipProjects.map((p) => (
           <div class="flag">
-            <div class="display navy" style="font-size:28px;line-height:1.1">{p.t}</div>
+            <div class="flag-icon"><Icon name={p.icon} size={22} /></div>
+            <div class="display navy" style="margin-top:18px;font-size:28px;line-height:1.1">{p.t}</div>
             <p class="muted" style="margin:14px 0 0;font-size:15px;line-height:1.6">{p.d}</p>
           </div>
         ))}
@@ -95,12 +112,12 @@ roadLength = Math.round(roadLength) + 20;
     <div class="roadmap-wrap reveal">
       <div class="roadmap" style={`width:${trackW}px`}>
         <svg class="roadmap-line" viewBox={`0 0 ${trackW} 420`} preserveAspectRatio="none" aria-hidden="true">
-          <polyline points={linePoints} class="road-body" fill="none" stroke-linecap="round" stroke-linejoin="round" style={`--len:${roadLength}`} />
-          <polyline points={linePoints} class="road-center" fill="none" stroke-linecap="round" stroke-linejoin="round" style={`--len:${roadLength}`} />
+          <path d={roadPath} class="road-track" fill="none" />
+          <path d={roadPath} class="road-progress" fill="none" style={`--len:${roadLength}`} />
         </svg>
         {roadmap.map((m) => (
           <div class="rm-card" style={`left:${m.x}px;top:${m.posY}px`}>
-            <div class="rm-icon"><img src={m.icon} alt="" width="26" height="26" loading="lazy" /></div>
+            <div class="rm-icon"><Icon name={m.icon} size={18} /></div>
             <div class="display d900 blue" style="font-size:32px;line-height:1;margin-top:10px">{m.year}</div>
             <ul class="rm-list">
               {m.items.map((it) => <li>{it}</li>)}
@@ -109,13 +126,13 @@ roadLength = Math.round(roadLength) + 20;
         ))}
       </div>
     </div>
-    <p class="muted" style="margin:16px 0 0;font-size:12px;text-align:right">Milestone icons by Twitter Twemoji (CC-BY 4.0).</p>
   </section>
 </Base>
 
 <style>
   .flag { background: #fff; padding: clamp(24px,3.4vw,40px); overflow: hidden; min-width: 0; border: 1px solid var(--line); transition: background .2s; }
   .flag:hover { background: var(--sand); }
+  .flag-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--sand); color: var(--navy); display: grid; place-items: center; }
   .pil { background: rgba(255,255,255,.06); padding: clamp(28px,4vw,56px); overflow: hidden; min-width: 0; }
   .pil-word { font-family: var(--display); font-weight: 900; font-size: clamp(30px,4.2vw,52px); line-height: 1.05; text-transform: uppercase; overflow-wrap: break-word; }
   .pil p { margin: 20px 0 0; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,.84); }
@@ -123,8 +140,7 @@ roadLength = Math.round(roadLength) + 20;
   .hope-cell { padding: 48px 28px 44px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; transition: background .25s; }
   .hope-cell:hover { background: var(--sand); }
   @media (max-width: 600px) { .hope-cell { border-left: 0; border-bottom: 1px solid var(--line); padding: 36px 0; } }
-  .hope-icon { width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(11,36,87,.1); display: grid; place-items: center; overflow: hidden; }
-  .hope-icon img { width: 32px; height: 32px; }
+  .hope-icon { width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(11,36,87,.1); display: grid; place-items: center; color: var(--blue); }
 
   .roadmap-hint { display: none; }
   @media (max-width: 1000px) { .roadmap-hint { display: block; } }
@@ -133,17 +149,17 @@ roadLength = Math.round(roadLength) + 20;
   .roadmap-wrap::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 999px; }
   .roadmap { position: relative; height: 420px; max-width: 100%; }
   .roadmap-line { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .road-body { stroke: #2A3350; stroke-width: 14; stroke-dasharray: var(--len); }
-  .road-center { stroke: var(--gold); stroke-width: 2.5; stroke-dasharray: 14 12; }
+  .road-track { stroke: var(--line-2); stroke-width: 1.5; }
+  .road-progress { stroke: var(--gold); stroke-width: 2; stroke-dasharray: var(--len); }
   @media (prefers-reduced-motion: no-preference) {
-    .road-body, .road-center { stroke-dashoffset: var(--len); transition: stroke-dashoffset 1.8s ease; }
-    .roadmap-wrap.in .road-body, .roadmap-wrap.in .road-center { stroke-dashoffset: 0; }
+    .road-progress { stroke-dashoffset: var(--len); transition: stroke-dashoffset 1.8s ease; }
+    .roadmap-wrap.in .road-progress { stroke-dashoffset: 0; }
   }
   .rm-card {
     position: absolute; transform: translate(-50%,-50%); width: 196px; background: #fff; border: 1.5px solid var(--line);
     border-radius: 20px; padding: 24px 20px 20px; box-shadow: 0 14px 34px rgba(11,36,87,.08); transition: transform .2s, box-shadow .2s, opacity .2s;
   }
-  .rm-icon { position: absolute; top: -22px; left: 18px; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1.5px solid var(--line); box-shadow: 0 6px 14px rgba(11,36,87,.12); display: grid; place-items: center; }
+  .rm-icon { position: absolute; top: -22px; left: 18px; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1.5px solid var(--line); box-shadow: 0 6px 14px rgba(11,36,87,.12); display: grid; place-items: center; color: var(--blue); }
   .rm-list { margin: 10px 0 0; padding: 0 0 0 16px; font-size: 13px; line-height: 1.55; color: var(--muted); }
   .roadmap:hover .rm-card:not(:hover) { opacity: .65; }
   .rm-card:hover { transform: translate(-50%,-50%) scale(1.05); box-shadow: 0 22px 44px rgba(11,36,87,.18); z-index: 2; opacity: 1; }

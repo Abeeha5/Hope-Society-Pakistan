@@ -10,8 +10,12 @@ export const site = {
   whatsapp: 'https://wa.me/923334673015',
   email: 'hopesociety92@gmail.com',
   address: 'Federal Office · Islamabad, Pakistan',
-  // TODO: paste the real Google Maps link for the office
-  mapsUrl: 'https://maps.google.com/?q=Islamabad,Pakistan',
+
+  // TODO: create your forms at forms.google.com and paste their "share" links
+  // here. Until these are set, the contact and membership pages show a
+  // friendly fallback instead of a broken form.
+  contactFormUrl: '',
+  membershipFormUrl: '',
 
   socials: {
     // TODO: confirm these URLs

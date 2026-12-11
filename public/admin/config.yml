@@ -127,11 +127,11 @@ collections:
               - { label: "Term", name: "term", widget: "string" }
               - { label: "Bio", name: "bio", widget: "text" }
               - { label: "Photo", name: "photo", widget: "image", required: false }
-          - label: "Former President"
-            name: "formerPresident"
-            widget: "object"
+          - label: "Past Presidents"
+            name: "pastPresidents"
+            widget: "list"
+            hint: "Most recent first. Add one entry per former President."
             fields:
               - { label: "Name", name: "name", widget: "string" }
-              - { label: "Role", name: "role", widget: "string" }
               - { label: "Term", name: "term", widget: "string" }
               - { label: "Photo", name: "photo", widget: "image", required: false }

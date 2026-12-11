@@ -12,6 +12,7 @@ const isActive = (g: (typeof navGroups)[number]) =>
     </a>
 
     <nav class="desk-nav" aria-label="Main">
+      <a href="/" class:list={['top', { active: path === '/' }]}>Home</a>
       {navGroups.map((g) => (
         <div class="dd">
           <a href={g.href} class:list={['top', { active: isActive(g) }]} aria-haspopup="true" aria-expanded="false">{g.label}</a>
@@ -35,6 +36,7 @@ const isActive = (g: (typeof navGroups)[number]) =>
 
   <div id="mobile-nav" class="mob" hidden>
     <div class="wrap">
+      <div class="mob-group"><a href="/">Home</a></div>
       {navGroups.map((g) => (
         <div class="mob-group">
           <div class="mob-label">{g.label}</div>
@@ -50,6 +52,13 @@ const isActive = (g: (typeof navGroups)[number]) =>
 </header>
 
 <script>
+  // The mobile panel sits right below the header; measure the header's real
+  // height instead of assuming a fixed number, so it never overlaps or gaps.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const setHeaderH = () => header && document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+  setHeaderH();
+  new ResizeObserver(setHeaderH).observe(header!);
+
   const btn = document.querySelector<HTMLButtonElement>('.burger');
   const panel = document.getElementById('mobile-nav');
   btn?.addEventListener('click', () => {
@@ -126,7 +135,7 @@ const isActive = (g: (typeof navGroups)[number]) =>
   .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  .mob { position: fixed; inset: 77px 0 0 0; background: #fff; overflow-y: auto; padding: 8px 0 40px; border-top: 1px solid var(--line); }
+  .mob { position: fixed; inset: var(--header-h, 77px) 0 0 0; background: #fff; overflow-y: auto; padding: 8px 0 40px; border-top: 1px solid var(--line); }
   .mob-group { padding: 18px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
   .mob-label { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
   .mob-group a { padding: 10px 0; font-family: var(--display); font-weight: 800; font-size: 28px; text-transform: uppercase; color: var(--navy); text-decoration: none; line-height: 1; }

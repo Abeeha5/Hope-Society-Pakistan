@@ -3,7 +3,7 @@
  * Add a `photo: '/images/...'` to any person, club or gallery item to replace
  * its placeholder.
  *
- * `gallery`, `featuredFilm`, `chairman`, `president` and `formerPresident`
+ * `gallery`, `featuredFilm`, `chairman`, `president` and `pastPresidents`
  * are read from src/data/gallery.json and src/data/leadership.json, which
  * are editable through the CMS at /admin — edit those files directly (or
  * through the CMS), not here.
@@ -37,63 +37,35 @@ export const otherDepartments: { anchor: string; n: string; t: string; d: string
 
 export const signaturePrograms = ['Iqbal Festival', 'Peace Conference', 'Hope Day', 'Youth Symposium', 'Executive Summit', 'Hope Circle', 'Hussain The Global Hope', 'Webinars & Workshops'];
 
-export const homePrograms = [
-  { n: '02', when: 'Dec', t: 'Peace Conference', d: 'Students, scholars and civil society on building cohesion across divides.', href: '/events/peace-conference-2026' },
-  { n: '03', when: 'Annual', t: 'Hope Day', d: 'Our founding celebration: awards, performances and the yearly newsletter.', href: '/events/hope-day-2026' },
-  { n: '04', when: 'Feb', t: 'Youth Symposium', d: 'Ideas from young leaders on education, opportunity and the future.', href: '/events/youth-symposium-2027' },
-  { n: '05', when: 'Mar', t: 'Executive Summit', d: 'Cabinets from every chapter meet to plan the year ahead.', href: '/events/executive-summit-2026' },
-];
-
 export const hope = [
-  { l: 'H', w: 'Harmony', d: 'Peace, unity and social cohesion among individuals and communities.', icon: '/icons/hope/harmony.svg' },
-  { l: 'O', w: 'Opportunity', d: 'Education, skill development and socio-economic growth for all.', icon: '/icons/hope/opportunity.svg' },
-  { l: 'P', w: 'Patriotism', d: 'Love for Pakistan through cultural heritage and national identity.', icon: '/icons/hope/patriotism.svg' },
-  { l: 'E', w: 'Empowerment', d: 'Youth, students and women as active contributors to society.', icon: '/icons/hope/empowerment.svg' },
+  { l: 'H', w: 'Harmony', d: 'Peace, unity and social cohesion among individuals and communities.', icon: 'handshake' },
+  { l: 'O', w: 'Opportunity', d: 'Education, skill development and socio-economic growth for all.', icon: 'lightbulb' },
+  { l: 'P', w: 'Patriotism', d: 'Love for Pakistan through cultural heritage and national identity.', icon: 'flag' },
+  { l: 'E', w: 'Empowerment', d: 'Youth, students and women as active contributors to society.', icon: 'trending-up' },
 ];
 
 export const milestones: { y: string; icon: string; items: string[] }[] = [
-  { y: '2021', icon: '/icons/road/seedling.svg', items: ['Hope Society Pakistan founded in Lahore', 'Iqbal Festival 1.0', 'Hope Media Cell launched'] },
-  { y: '2022', icon: '/icons/road/building.svg', items: ['Islamabad chapter opens', 'First federal cabinet', 'First symposium, held in Lahore', 'Hussain The Global Hope 1.0'] },
-  { y: '2023', icon: '/icons/road/pin.svg', items: ['Campus embassies established', 'Work on the manifesto begins'] },
-  { y: '2024', icon: '/icons/road/star.svg', items: ['Iqbal Festival held at Aiwan-e-Iqbal', 'Chapters strengthened nationwide'] },
-  { y: '2025', icon: '/icons/road/people.svg', items: ['1,200+ volunteers reached', '50+ events held', 'Chapters expand to Gilgit-Baltistan, Quetta, Attock and Jhang'] },
-  { y: '2026', icon: '/icons/road/rocket.svg', items: ['Manifesto revised', 'New website launches'] },
+  { y: '2021', icon: 'sprout', items: ['Hope Society Pakistan founded in Lahore', 'Iqbal Festival 1.0', 'Hope Media Cell launched'] },
+  { y: '2022', icon: 'building', items: ['Islamabad chapter opens', 'First federal cabinet', 'First symposium, held in Lahore', 'Hussain The Global Hope 1.0'] },
+  { y: '2023', icon: 'map-pin', items: ['Campus embassies established', 'Work on the manifesto begins'] },
+  { y: '2024', icon: 'star', items: ['Iqbal Festival held at Aiwan-e-Iqbal', 'Chapters strengthened nationwide'] },
+  { y: '2025', icon: 'users', items: ['1,200+ volunteers reached', '50+ events held', 'Chapters expand to Gilgit-Baltistan, Quetta, Attock and Jhang'] },
+  { y: '2026', icon: 'rocket', items: ['Manifesto revised', 'New website launches'] },
 ];
 
 export const chairman = leadershipData.chairman as { name: string; role: string; bio: string; photo?: string };
 
 export const president = leadershipData.president as { name: string; role: string; term: string; bio: string; photo?: string };
 
-export const formerPresident = leadershipData.formerPresident as { name: string; role: string; term: string; photo?: string };
-
-// TODO: fill in real names and photos, then bring back photo frames in team.astro
-export const cabinet: { n: string; r: string; b: string; photo?: string }[] = [
-  ['Vice President', 'Deputy head of the federal cabinet; steps in across provinces, chapters and embassies.'],
-  ['Federal Chief Coordinator', 'Coordinates provinces, chapters and embassies.'],
-  ['Finance Coordinator', 'Budgets, sponsorships and financial transparency.'],
-  ['Publication Coordinator', 'The yearly newsletter and the magazine.'],
-  ['Writing & Reading Club Coordinator', 'Book circles, essay contests and literary events.'],
-  ['Poetry Club Coordinator', 'Mushairas and the Iqbal Festival poetry track.'],
-  ['Music Club Coordinator', 'Performances and cultural evenings.'],
-  ['Art Club Coordinator', 'Exhibitions, calligraphy and visual campaigns.'],
-  ['Information Coordinator', 'Member records and verification of institutional affiliation.'],
-  ['Outreach Coordinator', 'Membership drives and partnerships with institutions.'],
-  ['Media Cell Coordinator', 'Leads Hope Media Cell and all coverage.'],
-  ['Peace League Coordinator', 'Volunteer drives, sports, plantation drives, peace walks and cleanliness drives.'],
-].map(([r, b]) => ({ n: 'Member name', r, b }));
+/** Every former President, most recent first. Add more via the CMS at /admin as cabinets change. */
+export const pastPresidents = leadershipData.pastPresidents as { name: string; term: string; photo?: string }[];
 
 /** Section 9 of the Manifesto: the Society's three flagship projects. */
 export const flagshipProjects = [
-  { n: '01', t: 'Leadership Development', d: 'Training young people to lead with integrity, teamwork and service, through the Peacemaker and Khudi fellowships, Shaheen Kadah, the School of Hope and leadership bootcamps.' },
-  { n: '02', t: 'Literary Skills', d: 'Building the ability to read, write and express ideas through the Writing & Reading Club and the Poetry Club: fellowships, writers camps and clinics, the magazine, competitions, exhibitions and book circles.' },
-  { n: '03', t: 'Youth Independence Program', d: 'Helping young people grow into self-reliant citizens, through AI fellowships, financial literacy, earning-with-skill training and the pre-marriage fellowship.' },
+  { n: '01', icon: 'trending-up', t: 'Leadership Development', d: 'Training young people to lead with integrity, teamwork and service, through the Peacemaker and Khudi fellowships, Shaheen Kadah, the School of Hope and leadership bootcamps.' },
+  { n: '02', icon: 'lightbulb', t: 'Literary Skills', d: 'Building the ability to read, write and express ideas through the Writing & Reading Club and the Poetry Club: fellowships, writers camps and clinics, the magazine, competitions, exhibitions and book circles.' },
+  { n: '03', icon: 'rocket', t: 'Youth Independence Program', d: 'Helping young people grow into self-reliant citizens, through AI fellowships, financial literacy, earning-with-skill training and the pre-marriage fellowship.' },
 ];
-
-export const advisors: { n: string; r: string; photo?: string }[] = ['Education', 'Civil society', 'Media', 'Public policy'].map((r) => ({ n: 'Advisor name', r: 'Advisor · ' + r }));
-
-export const alumniForum = {
-  d: 'Hopians who have completed the volunteer path and served on a cabinet stay connected through the Alumni Forum: mentoring new Change Makers, sitting on the Executive & Ambassador Assemblies and the Board of Directors, and keeping HOPE’s institutional memory alive.',
-};
 
 /** [city, province, embassies, lat, lng, isHQ] */
 export const chapters: [string, string, number, number, number, boolean?][] = [

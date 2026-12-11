@@ -2,13 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import { stats } from '../data/site';
-import { departments, homePrograms } from '../data/content';
-import { getPosts, getEvents, eventEnds, fmtMonth, monShort, dayNum } from '../data/helpers';
+import { departments } from '../data/content';
+import { getEvents, eventEnds, monShort, dayNum } from '../data/helpers';
 
-const posts = (await getPosts()).slice(0, 2);
 const now = Date.now();
 const upcoming = (await getEvents()).filter((e) => eventEnds(e) > now);
-const flagship = upcoming.find((e) => e.id === 'iqbal-festival-2026') ?? upcoming[0];
+const [flagship, ...more] = upcoming;
+const nextUp = more.slice(0, 3);
 const badgeEvent = upcoming.find((e) => e.data.registration) ?? upcoming[0];
 ---
 <Base footerCta>
@@ -21,7 +21,7 @@ const badgeEvent = upcoming.find((e) => e.data.registration) ?? upcoming[0];
         <p class="lede" style="margin:28px 0 0;color:rgba(255,255,255,.8);max-width:520px">We're a youth-led society nurturing conscious young people, sharp minds and responsible leaders through Harmony, Opportunity, Patriotism and Empowerment.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:36px">
           <a href="/get-involved#join" class="btn btn-gold">Become a member</a>
-          <a href="/get-involved#path" class="btn btn-outline-light">Volunteer with us</a>
+          <a href="/donate" class="btn btn-outline-light">Donate</a>
         </div>
       </div>
       <div class="hero-img">
@@ -78,7 +78,7 @@ const badgeEvent = upcoming.find((e) => e.data.registration) ?? upcoming[0];
   <section class="bg-sand">
     <div class="wrap sec">
       <div class="sec-head">
-        <h2 class="display h2">Flagship programs</h2>
+        <h2 class="display h2">Coming up</h2>
         <a href="/events" class="btn btn-outline btn-sm">All programs</a>
       </div>
       <div class="prog">
@@ -89,18 +89,25 @@ const badgeEvent = upcoming.find((e) => e.data.registration) ?? upcoming[0];
             <div class="rel" style="margin-top:auto;padding:clamp(24px,3vw,36px)">
               <span class="pill-tag">Upcoming · {dayNum(flagship.data.date)} {monShort(flagship.data.date)}</span>
               <h3 class="display d900" style="margin:16px 0 0;font-size:clamp(44px,5vw,72px);line-height:.88">{flagship.data.title.replace(/\s\d{4}$/, '')}</h3>
-              <p style="margin:12px 0 0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.82);max-width:440px">Poetry, debate and art celebrating the poet of the East, run by students across chapters.</p>
+              <p style="margin:12px 0 0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.82);max-width:440px">{flagship.data.summary}</p>
             </div>
           </a>
         )}
         <div class="prog-grid">
-          {homePrograms.map((p) => (
-            <a href={p.href} class="prog-card lift">
-              <div class="muted" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">{p.when}</div>
-              <h3 class="display navy" style="margin:auto 0 0;font-size:clamp(30px,3vw,38px)">{p.t}</h3>
-              <p class="body" style="margin:0;font-size:15px;line-height:1.55">{p.d}</p>
+          {nextUp.map((e) => (
+            <a href={`/events/${e.id}`} class="prog-card lift">
+              <div class="muted" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">{e.data.dateUnknown ? e.data.tag : `${dayNum(e.data.date)} ${monShort(e.data.date)}`}</div>
+              <h3 class="display navy" style="margin:auto 0 0;font-size:clamp(30px,3vw,38px)">{e.data.title.replace(/\s\d{4}$/, '')}</h3>
+              <p class="body" style="margin:0;font-size:15px;line-height:1.55">{e.data.summary}</p>
             </a>
           ))}
+          {nextUp.length === 0 && (
+            <a href="/events" class="prog-card lift">
+              <div class="muted" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Signature programs</div>
+              <h3 class="display navy" style="margin:auto 0 0;font-size:clamp(30px,3vw,38px)">See what's next</h3>
+              <p class="body" style="margin:0;font-size:15px;line-height:1.55">Iqbal Festival, Peace Conference, Hope Day and more, every year.</p>
+            </a>
+          )}
         </div>
       </div>
     </div>
@@ -122,23 +129,6 @@ const badgeEvent = upcoming.find((e) => e.data.registration) ?? upcoming[0];
           </a>
         ))}
       </div>
-    </div>
-  </section>
-
-  <!-- JOURNAL -->
-  <section class="wrap" style="padding-bottom:var(--sec)">
-    <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px">
-      <h2 class="display h2">From the journal</h2>
-      <a href="/blog" class="btn btn-outline btn-sm">All articles</a>
-    </div>
-    <div class="journal">
-      {posts.map((p) => (
-        <a href={`/blog/${p.id}`} class="jcard lift">
-          <div class="jcard-img"><Photo src={p.data.cover} label="Article cover" /></div>
-          <div style="display:flex;gap:10px;font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.08em"><span>{p.data.category}</span><span class="muted">{fmtMonth(p.data.date)}</span></div>
-          <h3 style="margin:0;font-size:19px;line-height:1.3;font-weight:700;text-wrap:pretty">{p.data.title}</h3>
-        </a>
-      ))}
     </div>
   </section>
 </Base>
@@ -212,11 +202,4 @@ const badgeEvent = upcoming.find((e) => e.data.registration) ?? upcoming[0];
 
   .dept-row { display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: center; padding: 26px 8px; border-bottom: 1px solid var(--line-2); text-decoration: none; color: var(--ink); transition: padding .2s, background .2s; }
   .dept-row:hover { padding-left: 20px; background: var(--sand); color: var(--ink); }
-
-  .journal { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,260px),1fr)); gap: 18px; }
-  .jcard { display: flex; flex-direction: column; gap: 14px; padding: 14px; border-radius: 24px; background: var(--sand); text-decoration: none; color: var(--ink); }
-  .jcard:hover { background: var(--mist); color: var(--ink); }
-  .jcard-img { height: 190px; border-radius: 16px; overflow: hidden; }
-  .jcard-img :global(img) { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
-  .jcard:hover .jcard-img :global(img) { transform: scale(1.03); }
 </style>
